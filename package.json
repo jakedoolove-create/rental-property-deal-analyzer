@@ -1,0 +1,21 @@
+{
+  "name": "rental-property-deal-analyzer",
+  "version": "1.0.0",
+  "description": "Free open-source rental property underwriting formulas and 6 client-side web calculators (Cash Flow, NOI, Cap Rate, Cash-on-Cash, DSCR, BRRRR, 1% Rule).",
+  "main": "formulas/underwriting.js",
+  "scripts": {
+    "test": "node formulas/test.js"
+  },
+  "keywords": [
+    "real-estate",
+    "rental-property",
+    "cap-rate",
+    "cash-on-cash",
+    "dscr",
+    "brrrr",
+    "1-percent-rule",
+    "underwriting",
+    "calculator"
+  ],
+  "license": "MIT"
+}

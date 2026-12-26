@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Cap Rate &amp; NOI Calculator for Rental Properties (2026) | Deal Analyzer</title>
+  <meta name="description" content="Free Cap Rate and Net Operating Income (NOI) calculator for rental properties. Compute GPI, Effective Gross Income, Operating Expense Ratio, Cap Rate, GRM, and Max Purchase Price for your target Cap Rate." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rental-cashflow-analyzer.vercel.app/cap-rate-calculator/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Cap Rate &amp; NOI Calculator for Rental Properties (2026)" />
+  <meta property="og:description" content="Instantly calculate Net Operating Income (NOI), Cap Rate, Expense Ratio, GRM, and Max Offer Price for any target Cap Rate." />
+  <meta property="og:image" content="/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Free Cap Rate & NOI Calculator for Rental Properties (2026)",
+      "url": "https://rental-cashflow-analyzer.vercel.app/cap-rate-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free client-side Cap Rate and Net Operating Income (NOI) calculator for rental properties with Expense Ratio, Gross Rent Multiplier (GRM), and inverse Max Purchase Price solver."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you calculate Cap Rate and NOI for a rental property?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First compute Net Operating Income (NOI) by taking Effective Gross Income (annual rent plus other income minus vacancy) and subtracting annual operating expenses (taxes, insurance, maintenance, CapEx, management, HOA/utilities). Then divide NOI by the Purchase Price or Property Value to get the Cap Rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Cap Rate include the mortgage payment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Cap Rate measures a property's unlevered return as if purchased all-cash, so mortgage principal and interest are excluded from NOI. This lets investors compare properties fairly regardless of financing terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good Cap Rate for a residential rental property?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In many US buy-and-hold markets, residential rental investors target a 6.0% to 8.5%+ Cap Rate. Lower-risk, high-appreciation coastal metros often trade at 4% to 5.5%, while Midwest or value-add multifamily deals can exceed 8%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find the maximum purchase price for a target Cap Rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the property's annual Net Operating Income (NOI) by your target Cap Rate as a decimal. For example, a property generating $21,000 in annual NOI at a 7.0% target Cap Rate supports a maximum purchase price of $300,000 ($21,000 / 0.07)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Gross Rent Multiplier (GRM) and how does it differ from Cap Rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gross Rent Multiplier equals Purchase Price divided by Annual Gross Potential Income. Unlike Cap Rate, GRM ignores vacancy and operating expenses, making it a fast initial filter before running full NOI underwriting."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14b8a6"/><path d="M14 44h8V30h-8v14zm14 0h8V22h-8v22zm14 0h8V14h-8v30z" fill="#042f2e"/></svg>
+        RentalDeal<span>Analyzer</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#calculator" class="hide-sm">Calculator</a>
+        <a href="#pro-template" class="hide-sm">Excel Pro Template</a>
+        <a href="#faq" class="hide-sm">FAQ</a>
+        <a class="btn btn-primary" href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">Get Excel Template &rarr;</a>
+      </nav>
+    </div>
+  </header>
+  <nav class="tool-nav" aria-label="Free calculators">
+    <div class="wrap tool-nav-inner">
+      <a href="/">Cash Flow</a>
+      <a href="/brrrr-calculator/">BRRRR</a>
+      <a href="/dscr-calculator/">DSCR</a>
+      <a href="/cap-rate-calculator/" class="active" aria-current="page">Cap Rate</a>
+      <a href="/cash-on-cash-calculator/">Cash-on-Cash</a>
+      <a href="/1-percent-rule-calculator/">1% Rule</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-badge">100% Free · No Sign-Up · Instant Unlevered Underwriting</span>
+      <h1>Free Cap Rate &amp; NOI Calculator for Rental Properties (2026)</h1>
+      <p>Calculate Annual Gross Potential Income, Effective Gross Income (EGI), Operating Expense Ratio, Net Operating Income (NOI), Cap Rate, Gross Rent Multiplier (GRM), and the exact Max Purchase Price for your target Cap Rate.</p>
+      <div class="presets">
+        <span>Load Sample Deal:</span>
+        <button type="button" class="preset-btn active" data-preset="duplex">Duplex ($320k)</button>
+        <button type="button" class="preset-btn" data-preset="sfr">Midwest SFR ($185k)</button>
+        <button type="button" class="preset-btn" data-preset="fourplex">4-Plex ($580k)</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="calculator">
+    <div class="grid">
+      <section class="card" aria-label="Cap Rate Inputs">
+        <h2>Property Income &amp; Expense Inputs</h2>
+
+        <div class="sec-lbl">1. Property Value &amp; Target</div>
+        <div class="field-row">
+          <div class="field"><label for="price">Purchase Price / Value ($)</label><input id="price" type="number" value="320000" step="1000" min="0" /></div>
+          <div class="field"><label for="targetCap">Target Cap Rate (%)</label><input id="targetCap" type="number" value="7.0" step="0.25" min="0" /></div>
+        </div>
+
+        <div class="sec-lbl">2. Gross Rental Income</div>
+        <div class="field-row">
+          <div class="field"><label for="rent">Monthly Gross Rent ($)</label><input id="rent" type="number" value="2800" step="50" min="0" /></div>
+          <div class="field"><label for="otherIncome">Other Monthly Income ($)</label><input id="otherIncome" type="number" value="100" step="25" min="0" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="vacancy">Vacancy Rate (%)</label><input id="vacancy" type="number" value="5" step="0.5" min="0" max="100" /></div>
+          <div class="field"><label for="mgmtPct">Property Mgmt (% of EGI)</label><input id="mgmtPct" type="number" value="8" step="0.5" min="0" max="100" /></div>
+        </div>
+
+        <div class="sec-lbl">3. Operating Expenses (Excl. Mortgage)</div>
+        <div class="field-row">
+          <div class="field"><label for="tax">Annual Property Taxes ($)</label><input id="tax" type="number" value="3840" step="100" min="0" /></div>
+          <div class="field"><label for="insurance">Annual Insurance ($)</label><input id="insurance" type="number" value="1560" step="50" min="0" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="maintCapex">Monthly Maint. / CapEx ($)</label><input id="maintCapex" type="number" value="280" step="20" min="0" /></div>
+          <div class="field"><label for="hoaUtil">Monthly HOA / Utilities ($)</label><input id="hoaUtil" type="number" value="120" step="20" min="0" /></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Cap Rate Results">
+        <div id="verdictBar" class="verdict-bar verdict-strong">
+          <span id="verdictTitle">SOLID MARKET CAP RATE</span>
+          <span id="verdictSub" class="verdict-sub">NOI covers operating expenses with healthy unlevered yield</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Cap Rate</div><div class="val" id="kpiCapRate">0.00%</div><div class="hint" id="kpiCapHint">NOI &divide; Purchase Price</div></div>
+          <div class="kpi"><div class="lbl">Annual NOI</div><div class="val" id="kpiNOI">$0</div><div class="hint" id="kpiNOIMo">$0/mo net operating</div></div>
+          <div class="kpi"><div class="lbl">Max Price @ Target Cap</div><div class="val" id="kpiMaxPrice">$0</div><div class="hint" id="kpiMaxPriceHint">At 7.0% target Cap Rate</div></div>
+          <div class="kpi"><div class="lbl">Effective Gross Income</div><div class="val" id="kpiEGI">$0</div><div class="hint" id="kpiGPI">GPI: $0/yr</div></div>
+          <div class="kpi"><div class="lbl">Annual OpEx</div><div class="val" id="kpiOpEx">$0</div><div class="hint" id="kpiExpRatio">Expense Ratio: 0.0%</div></div>
+          <div class="kpi"><div class="lbl">Gross Rent Multiplier</div><div class="val" id="kpiGRM">0.00x</div><div class="hint">Price &divide; Annual GPI</div></div>
+        </div>
+
+        <div class="breakdown-grid">
+          <div>
+            <h2 style="font-size:14px;margin-bottom:8px;">Annual Income &amp; NOI Statement</h2>
+            <table class="mini-table">
+              <tr><td>Gross Potential Income (GPI)</td><td id="tGPI">$0</td></tr>
+              <tr><td>Less: Vacancy Allowance</td><td id="tVac">-$0</td></tr>
+              <tr><td>Effective Gross Income (EGI)</td><td id="tEGI">$0</td></tr>
+              <tr><td>Less: Total Operating Expenses</td><td id="tOpEx">-$0</td></tr>
+              <tr class="total"><td>Net Operating Income (NOI)</td><td id="tNOI">$0</td></tr>
+            </table>
+          </div>
+          <div>
+            <h2 style="font-size:14px;margin-bottom:8px;">Operating Expense Breakdown</h2>
+            <table class="mini-table">
+              <tr><td>Property Taxes (Annual)</td><td id="tTax">$0</td></tr>
+              <tr><td>Landlord Insurance (Annual)</td><td id="tIns">$0</td></tr>
+              <tr><td>Maintenance &amp; CapEx (Annual)</td><td id="tMaint">$0</td></tr>
+              <tr><td>Property Management (Annual)</td><td id="tMgmt">$0</td></tr>
+              <tr><td>HOA &amp; Utilities (Annual)</td><td id="tHoa">$0</td></tr>
+              <tr class="total"><td>Expense Ratio (% of EGI)</td><td id="tExpRatio">0.0%</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="reality-box">
+          <strong>Target Cap Rate Offer Solver</strong>
+          <span id="solverText">To achieve your target Cap Rate on this property's NOI, adjust your offer price or increase NOI.</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta-banner" id="pro-template">
+      <div>
+        <h3>Want the Full 8-Tab Excel &amp; Google Sheets Deal Analyzer?</h3>
+        <p>Model 10-Year Pro Forma cash flow, 360-month amortization, BRRRR refinance math, DSCR stress tests, and 5-property side-by-side comparisons with 3,450+ live formulas—zero subscriptions.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">Get Pro Analyzer ($19) &rarr;</a>
+        <a class="btn btn-outline" href="https://rodriguespark283.gumroad.com/l/rental-deal-quick-screener-free" target="_blank" rel="noopener">Free Quick Screener ($0+)</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What's Inside the Rental Property Deal Analyzer Pro</h2>
+      <div class="feat-grid">
+        <div class="feat"><h3>10-Year Pro Forma &amp; Wealth</h3><p>Annual rent growth, expense inflation, principal paydown, appreciation, IRR, and equity multiple automatically projected across 10 years.</p></div>
+        <div class="feat"><h3>Rate &amp; Vacancy Stress Tests</h3><p>Two-way sensitivity matrices showing exact cash flow and DSCR if interest rates rise +1.5% or vacancy jumps to 12%.</p></div>
+        <div class="feat"><h3>5-Deal Side-by-Side Matrix</h3><p>Compare up to 5 rental properties on Cap Rate, Cash-on-Cash, DSCR, 1% Rule, and 10-year total return in one clean dashboard.</p></div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <h2>Cap Rate &amp; NOI Frequently Asked Questions</h2>
+      <details><summary>How do you calculate Cap Rate and NOI for a rental property?</summary><p>First compute Net Operating Income (NOI) by taking Effective Gross Income (annual rent plus other income minus vacancy) and subtracting annual operating expenses (taxes, insurance, maintenance, CapEx, management, HOA/utilities). Then divide NOI by the Purchase Price or Property Value to get the Cap Rate.</p></details>
+      <details><summary>Does Cap Rate include the mortgage payment?</summary><p>No. Cap Rate measures a property's unlevered return as if purchased all-cash, so mortgage principal and interest are excluded from NOI. This lets investors compare properties fairly regardless of financing terms.</p></details>
+      <details><summary>What is a good Cap Rate for a residential rental property?</summary><p>In many US buy-and-hold markets, residential rental investors target a 6.0% to 8.5%+ Cap Rate. Lower-risk, high-appreciation coastal metros often trade at 4% to 5.5%, while Midwest or value-add multifamily deals can exceed 8%.</p></details>
+      <details><summary>How do I find the maximum purchase price for a target Cap Rate?</summary><p>Divide the property's annual Net Operating Income (NOI) by your target Cap Rate as a decimal. For example, a property generating $21,000 in annual NOI at a 7.0% target Cap Rate supports a maximum purchase price of $300,000 ($21,000 / 0.07).</p></details>
+      <details><summary>What is Gross Rent Multiplier (GRM) and how does it differ from Cap Rate?</summary><p>Gross Rent Multiplier equals Purchase Price divided by Annual Gross Potential Income. Unlike Cap Rate, GRM ignores vacancy and operating expenses, making it a fast initial filter before running full NOI underwriting.</p></details>
+    </section>
+    <p class="note-edu">Educational and financial modeling tool only. Cap Rate and NOI are unlevered estimates based on user-entered assumptions and do not include mortgage debt service or income taxes. Not personalized financial, legal, or tax advice.</p>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <div><strong>RentalDealAnalyzer</strong> · Free Cap Rate & NOI Calculator · <a href="/">Cash Flow</a> · <a href="/brrrr-calculator/">BRRRR</a> · <a href="/dscr-calculator/">DSCR</a> · <a href="/cap-rate-calculator/">Cap Rate</a> · <a href="/cash-on-cash-calculator/">Cash-on-Cash</a> · <a href="/1-percent-rule-calculator/">1% Rule</a> · <a href="https://rodriguespark283.gumroad.com/" target="_blank" rel="noopener">Visit Gumroad Store</a></div>
+      <div>Educational &amp; financial modeling tool only. Not personalized financial, legal, or tax advice.</div>
+    </div>
+  </footer>
+  <script src="./cap-rate.js"></script>
+</body>
+</html>

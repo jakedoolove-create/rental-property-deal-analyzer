@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free DSCR Loan Calculator for Rental Properties — 2026</title>
+  <meta name="description" content="Free DSCR loan calculator for rental properties. Instantly compute DSCR ratio, monthly P&amp;I, PITIA, lender qualification tier, max loan amount for 1.25x DSCR, and minimum rent needed." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rental-cashflow-analyzer.vercel.app/dscr-calculator/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rental-cashflow-analyzer.vercel.app/dscr-calculator/" />
+  <meta property="og:title" content="Free DSCR Loan Calculator for Rental Properties — 2026" />
+  <meta property="og:description" content="Check DSCR loan qualification in seconds: DSCR ratio, PITIA breakdown, prime / standard / below break-even tier, max loan for 1.25x DSCR, and minimum rent needed." />
+  <meta property="og:image" content="https://rental-cashflow-analyzer.vercel.app/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://rental-cashflow-analyzer.vercel.app/og-cover.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Free DSCR Loan Calculator for Rental Properties — 2026",
+      "url": "https://rental-cashflow-analyzer.vercel.app/dscr-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free client-side DSCR loan calculator: monthly principal and interest, PITIA breakdown, DSCR ratio, lender tier verdict, maximum loan amount for a 1.25x DSCR, and minimum rent needed for a 1.25x DSCR."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a DSCR loan for a rental property?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A DSCR (Debt Service Coverage Ratio) loan qualifies an investment property mainly on its rental income instead of the borrower's personal income. The lender compares the property's rent with its monthly housing payment (PITIA: principal, interest, taxes, insurance, and association dues) to decide whether the rent can carry the debt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you calculate DSCR for a rental property?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DSCR = Gross Monthly Rent ÷ Monthly PITIA. Monthly PITIA = mortgage principal and interest + monthly property taxes + monthly insurance + monthly HOA dues. For example, $3,200 rent divided by a $2,400 PITIA equals a 1.33x DSCR."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good DSCR for a rental property loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many DSCR lenders treat 1.25x or higher as a strong, prime tier with better pricing, accept 1.00x to 1.24x as a standard tier that still covers the payment, and treat anything below 1.00x as below break-even, which may require a larger down payment, higher reserves, or a different program. Requirements vary by lender."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the minimum DSCR for a DSCR loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single minimum. Some programs allow ratios slightly below 1.00x with compensating factors, many require at least 1.00x, and the most competitive rates are commonly reserved for 1.20x to 1.25x or higher. Always confirm the current guideline with the lender."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much can I borrow with a 1.25x DSCR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This calculator solves it exactly: it finds the largest monthly principal and interest that keeps rent ÷ PITIA at 1.25x (rent ÷ 1.25 − taxes − insurance − HOA), then converts that payment back into a loan amount using your interest rate and term."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What rent do I need to qualify for a 1.25 DSCR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Minimum Rent for 1.25x DSCR = 1.25 × Monthly PITIA at the loan you are considering. If market rent is below that number, a smaller loan, a lower rate, or a longer amortization may be needed to reach 1.25x."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14b8a6"/><path d="M14 44h8V30h-8v14zm14 0h8V22h-8v22zm14 0h8V14h-8v30z" fill="#042f2e"/></svg>
+        RentalDeal<span>Analyzer</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#calculator" class="hide-sm">Calculator</a>
+        <a href="#pro-template" class="hide-sm">Excel Pro Template</a>
+        <a href="#faq" class="hide-sm">FAQ</a>
+        <a class="btn btn-primary" href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">Get Excel Template &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="tool-nav" aria-label="Free calculators">
+    <div class="wrap tool-nav-inner">
+      <a href="/">Cash Flow</a>
+      <a href="/brrrr-calculator/">BRRRR</a>
+      <a href="/dscr-calculator/" class="active" aria-current="page">DSCR</a>
+      <a href="/cap-rate-calculator/">Cap Rate</a>
+      <a href="/cash-on-cash-calculator/">Cash-on-Cash</a>
+      <a href="/1-percent-rule-calculator/">1% Rule</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-badge">100% Free · No Sign-Up · Instant Client-Side DSCR Math</span>
+      <h1>Free DSCR Loan Calculator for Rental Properties — 2026</h1>
+      <p>Check whether a rental property's rent supports its loan. Calculate monthly principal and interest, the full PITIA payment, the DSCR ratio, the lender qualification tier, the maximum loan amount for a 1.25x DSCR, and the minimum rent needed — right in your browser.</p>
+      <div class="presets">
+        <span>Load Sample Deal:</span>
+        <button type="button" class="preset-btn active" data-preset="prime">Prime DSCR Rental (1.25x+)</button>
+        <button type="button" class="preset-btn" data-preset="standard">Standard DSCR Single Family</button>
+        <button type="button" class="preset-btn" data-preset="below">Below Break-Even Rental</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="calculator">
+    <div class="grid">
+      <section class="card" aria-label="DSCR Inputs">
+        <h2>DSCR Loan Inputs</h2>
+
+        <div class="sec-lbl">1. Rent &amp; Property</div>
+        <div class="field-row">
+          <div class="field"><label for="rent">Gross Monthly Rent ($)</label><input id="rent" type="number" value="3200" min="0" step="25" inputmode="decimal" /></div>
+          <div class="field"><label for="value">Purchase Price / Property Value ($)</label><input id="value" type="number" value="320000" min="0" step="1000" inputmode="decimal" /></div>
+        </div>
+
+        <div class="sec-lbl">2. Loan</div>
+        <div class="field-row">
+          <div class="field"><label for="downPct">Down Payment (%)</label><input id="downPct" type="number" value="25" min="0" max="100" step="1" inputmode="decimal" /><span class="unit-note">LTV = 100% − down payment</span></div>
+          <div class="field"><label for="rate">Interest Rate (%)</label><input id="rate" type="number" value="7.00" min="0" step="0.05" inputmode="decimal" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="term">Loan Term (Years)</label><input id="term" type="number" value="30" min="0" step="5" inputmode="decimal" /></div>
+        </div>
+
+        <div class="sec-lbl">3. Taxes, Insurance &amp; HOA</div>
+        <div class="field-row">
+          <div class="field"><label for="taxesYr">Annual Property Taxes ($)</label><input id="taxesYr" type="number" value="3600" min="0" step="100" inputmode="decimal" /></div>
+          <div class="field"><label for="insYr">Annual Insurance ($)</label><input id="insYr" type="number" value="1500" min="0" step="50" inputmode="decimal" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="hoa">Monthly HOA ($)</label><input id="hoa" type="number" value="0" min="0" step="10" inputmode="decimal" /></div>
+        </div>
+      </section>
+
+      <section aria-label="DSCR Results">
+        <div id="verdictBar" class="verdict-bar verdict-mod">
+          <span id="verdictText">DSCR TIER</span>
+          <span id="verdictSub" class="verdict-sub">Calculating...</span>
+        </div>
+
+        <div class="tiers" aria-label="DSCR tiers">
+          <div class="tier" id="tierPrime"><strong>1.25x+ Prime</strong>Prime DSCR Tier</div>
+          <div class="tier" id="tierStd"><strong>1.00x–1.24x</strong>Standard DSCR Tier</div>
+          <div class="tier" id="tierBelow"><strong>&lt;1.00x</strong>Below Break-Even / Higher Reserve Required</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">DSCR Ratio</div><div class="val" id="kpiDSCR">0x</div><div class="hint">Gross Monthly Rent &divide; Monthly PITIA</div></div>
+          <div class="kpi"><div class="lbl">Monthly P&amp;I</div><div class="val" id="kpiPI">$0</div><div class="hint">Principal &amp; Interest</div></div>
+          <div class="kpi"><div class="lbl">Monthly PITIA</div><div class="val" id="kpiPITIA">$0</div><div class="hint">P&amp;I + Taxes + Insurance + HOA</div></div>
+          <div class="kpi"><div class="lbl">Loan Amount</div><div class="val" id="kpiLoan">$0</div><div class="hint" id="kpiLTV">LTV 0%</div></div>
+          <div class="kpi"><div class="lbl">Max Loan for 1.25x DSCR</div><div class="val" id="kpiMaxLoan">$0</div><div class="hint" id="kpiMaxLTV">—</div></div>
+          <div class="kpi"><div class="lbl">Min. Rent for 1.25x DSCR</div><div class="val" id="kpiMinRent">$0</div><div class="hint" id="kpiRentGap">—</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="breakdown-grid">
+            <div>
+              <h2>Monthly PITIA Breakdown</h2>
+              <table class="mini-table">
+                <tr><td>Gross Monthly Rent</td><td id="pRent">$0</td></tr>
+                <tr><td>Principal &amp; Interest</td><td id="pPI">$0</td></tr>
+                <tr><td>Property Taxes (monthly)</td><td id="pTax">$0</td></tr>
+                <tr><td>Insurance (monthly)</td><td id="pIns">$0</td></tr>
+                <tr><td>HOA</td><td id="pHOA">$0</td></tr>
+                <tr class="total"><td>Total Monthly PITIA</td><td id="pPITIA">$0</td></tr>
+                <tr><td>DSCR (Rent &divide; PITIA)</td><td id="pDSCR">0x</td></tr>
+              </table>
+            </div>
+            <div>
+              <h2>Loan &amp; 1.25x Targets</h2>
+              <table class="mini-table">
+                <tr><td>Property Value</td><td id="lValue">$0</td></tr>
+                <tr><td>Down Payment</td><td id="lDown">$0</td></tr>
+                <tr><td>Loan Amount</td><td id="lLoan">$0</td></tr>
+                <tr><td>Max P&amp;I for 1.25x DSCR</td><td id="lMaxPI">$0</td></tr>
+                <tr><td>Max Loan Amount for 1.25x DSCR</td><td id="lMaxLoan">$0</td></tr>
+                <tr><td>Minimum Rent Needed for 1.25x DSCR</td><td id="lMinRent">$0</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-banner" id="pro-template">
+          <div>
+            <h3>Underwrite DSCR, Cash Flow &amp; BRRRR Deals in Excel</h3>
+            <p>Download <strong>Rental Property Deal Analyzer Pro ($19)</strong> — 8 linked Excel &amp; Google Sheets tabs (3,450+ live formulas: 10-Year Pro Forma, 360-Month Amortization, Rehab Estimator, BRRRR Refinance, 2-Way Sensitivity Matrices &amp; 5-Deal Ranker) + 12-Page Investor Playbook PDF.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">Get Pro Excel Bundle ($19)</a>
+            <a class="btn btn-outline" href="https://rodriguespark283.gumroad.com/l/rental-deal-quick-screener-free" target="_blank" rel="noopener">Free Lite Screener ($0+)</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2>How This DSCR Loan Calculator Works</h2>
+      <div class="feat-grid">
+        <div class="feat"><h3>1. Monthly PITIA</h3><p>The loan amount is property value minus your down payment. Its principal and interest payment is added to monthly taxes, insurance, and HOA to get PITIA.</p></div>
+        <div class="feat"><h3>2. DSCR &amp; Lender Tier</h3><p>DSCR equals gross monthly rent divided by monthly PITIA, and the result is placed in the prime (1.25x+), standard (1.00x–1.24x), or below break-even (&lt;1.00x) tier.</p></div>
+        <div class="feat"><h3>3. Reverse 1.25x Targets</h3><p>The calculator solves backwards for the largest loan that still reaches a 1.25x DSCR and for the minimum rent needed at your current loan.</p></div>
+      </div>
+      <p class="note-edu">Related free tools: <a href="/">Rental Property Cash Flow &amp; Cap Rate Calculator</a> · <a href="/brrrr-calculator/">BRRRR Calculator</a>.</p>
+    </section>
+
+    <section class="section faq" id="faq">
+      <h2>DSCR Loan Calculator FAQ</h2>
+      <details open><summary>What is a DSCR loan for a rental property?</summary><p>A DSCR (Debt Service Coverage Ratio) loan qualifies an investment property mainly on its rental income instead of the borrower's personal income. The lender compares the property's rent with its monthly housing payment (PITIA: principal, interest, taxes, insurance, and association dues) to decide whether the rent can carry the debt.</p></details>
+      <details><summary>How do you calculate DSCR for a rental property?</summary><p>DSCR = Gross Monthly Rent ÷ Monthly PITIA. Monthly PITIA = mortgage principal and interest + monthly property taxes + monthly insurance + monthly HOA dues. For example, $3,200 rent divided by a $2,400 PITIA equals a 1.33x DSCR.</p></details>
+      <details><summary>What is a good DSCR for a rental property loan?</summary><p>Many DSCR lenders treat 1.25x or higher as a strong, prime tier with better pricing, accept 1.00x to 1.24x as a standard tier that still covers the payment, and treat anything below 1.00x as below break-even, which may require a larger down payment, higher reserves, or a different program. Requirements vary by lender.</p></details>
+      <details><summary>What is the minimum DSCR for a DSCR loan?</summary><p>There is no single minimum. Some programs allow ratios slightly below 1.00x with compensating factors, many require at least 1.00x, and the most competitive rates are commonly reserved for 1.20x to 1.25x or higher. Always confirm the current guideline with the lender.</p></details>
+      <details><summary>How much can I borrow with a 1.25x DSCR?</summary><p>This calculator solves it exactly: it finds the largest monthly principal and interest that keeps rent ÷ PITIA at 1.25x (rent ÷ 1.25 − taxes − insurance − HOA), then converts that payment back into a loan amount using your interest rate and term.</p></details>
+      <details><summary>What rent do I need to qualify for a 1.25 DSCR?</summary><p>Minimum Rent for 1.25x DSCR = 1.25 × Monthly PITIA at the loan you are considering. If market rent is below that number, a smaller loan, a lower rate, or a longer amortization may be needed to reach 1.25x.</p></details>
+    </section>
+    <p class="note-edu">Educational and financial modeling tool only. Lender DSCR definitions and minimums vary, and results are estimates based on the numbers you enter. This is not a loan offer or personalized financial, lending, legal, or tax advice.</p>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <div><strong>RentalDealAnalyzer</strong> · Free DSCR Loan Calculator · <a href="/">Cash Flow &amp; Cap Rate</a> · <a href="/brrrr-calculator/">BRRRR Calculator</a> · <a href="https://rodriguespark283.gumroad.com/" target="_blank" rel="noopener">Visit Gumroad Store</a></div>
+      <div>Educational &amp; financial modeling tool only. Not personalized financial, legal, or tax advice.</div>
+    </div>
+  </footer>
+  <script src="/dscr-calculator/dscr.js" defer></script>
+</body>
+</html>

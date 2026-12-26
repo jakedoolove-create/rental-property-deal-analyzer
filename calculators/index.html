@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Rental Property Cash Flow, Cap Rate &amp; DSCR Calculator (2026) | Deal Analyzer</title>
+  <meta name="description" content="Free interactive rental property cash flow calculator. Instantly compute Monthly Cash Flow, NOI, Cap Rate, Cash-on-Cash Return, DSCR, 1% Rule, and 10-Year Wealth — plus download the Excel &amp; Google Sheets Deal Analyzer Pro." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rental-cashflow-analyzer.vercel.app/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Rental Property Cash Flow, Cap Rate &amp; DSCR Calculator" />
+  <meta property="og:description" content="Underwrite any buy-and-hold or BRRRR rental property in 60 seconds. Instant Cash Flow, Cap Rate, Cash-on-Cash, DSCR &amp; 10-Year Equity forecast." />
+  <meta property="og:image" content="/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free Rental Property Cash Flow, Cap Rate & DSCR Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free client-side real estate investment calculator computing Monthly Cash Flow, NOI, Cap Rate, Cash-on-Cash Return, DSCR, 1% Rule, GRM, and 10-Year Wealth Projection."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a good Cap Rate for a rental property?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In most residential buy-and-hold markets, investors target a Cap Rate between 6.0% and 8.5%+. Ideally, your Cap Rate should sit above your mortgage interest rate so financing creates positive leverage." }
+          },
+          {
+            "@type": "Question",
+            "name": "What DSCR do rental property lenders require?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Most DSCR (Debt Service Coverage Ratio) lenders require a minimum ratio of 1.00x to 1.25x, with the best interest rates reserved for properties at 1.20x or higher." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you calculate Cash-on-Cash Return?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cash-on-Cash Return equals Annual Pre-Tax Cash Flow divided by Total Cash Invested (Down Payment + Closing Costs + Initial Rehab). Many investors target 7% to 12%+." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 1% Rule in real estate investing?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The 1% Rule is a rapid screening benchmark suggesting Gross Monthly Rent should be close to or above 1.0% of the Purchase Price (for example, $2,500/month rent on a $250,000 property)." }
+          },
+          {
+            "@type": "Question",
+            "name": "What operating expenses should be included in a rental property calculator?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Always include reassessed property taxes, landlord insurance, 5%-8% vacancy, 5%-8% ongoing maintenance, 5%-8% CapEx reserves (roof/HVAC/water heater), 8%-10% property management, HOA fees, and landlord-paid utilities." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download this rental property calculator for Excel or Google Sheets?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can grab the Free Quick Deal Screener ($0+) or the full 8-tab Rental Property Deal Analyzer Pro ($19) with 10-Year Pro Forma, 360-Month Amortization, BRRRR Refinance model, Stress-Test Matrices, and 5-Property Comparison on Gumroad." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14b8a6"/><path d="M14 44h8V30h-8v14zm14 0h8V22h-8v22zm14 0h8V14h-8v30z" fill="#042f2e"/></svg>
+        RentalDeal<span>Analyzer</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#calculator" class="hide-sm">Calculator</a>
+        <a href="#pro-template" class="hide-sm">Excel Pro Template</a>
+        <a href="#faq" class="hide-sm">FAQ</a>
+        <a class="btn btn-primary" href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">Get Excel Template &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="tool-nav" aria-label="Free calculators">
+    <div class="wrap tool-nav-inner">
+      <a href="/" class="active" aria-current="page">Cash Flow</a>
+      <a href="/brrrr-calculator/">BRRRR</a>
+      <a href="/dscr-calculator/">DSCR</a>
+      <a href="/cap-rate-calculator/">Cap Rate</a>
+      <a href="/cash-on-cash-calculator/">Cash-on-Cash</a>
+      <a href="/1-percent-rule-calculator/">1% Rule</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-badge">100% Free · No Sign-Up · Instant Client-Side Underwriting</span>
+      <h1>Free Rental Property Cash Flow, Cap Rate &amp; DSCR Deal Analyzer</h1>
+      <p>Analyze any single-family, duplex, triplex, or BRRRR rental property in seconds. Calculate Monthly Cash Flow, NOI, Cap Rate, Cash-on-Cash Return, DSCR, 1% Rule, Stress Tests, and 10-Year Wealth—right in your browser.</p>
+      <div class="presets">
+        <span>Load Sample Deal:</span>
+        <button type="button" class="preset-btn active" data-preset="duplex">Duplex ($285k)</button>
+        <button type="button" class="preset-btn" data-preset="sfr">Single-Family ($225k)</button>
+        <button type="button" class="preset-btn" data-preset="brrrr">BRRRR Value-Add ($195k)</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="calculator">
+    <div class="grid">
+      <section class="card" aria-label="Deal Inputs">
+        <h2>Property &amp; Financing Inputs</h2>
+
+        <div class="sec-lbl">1. Purchase &amp; Loan</div>
+        <div class="field-row">
+          <div class="field"><label for="price">Purchase Price ($)</label><input id="price" type="number" value="285000" step="1000" /></div>
+          <div class="field"><label for="downPct">Down Payment (%)</label><input id="downPct" type="number" value="20" step="1" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="closingRehab">Closing + Rehab ($)</label><input id="closingRehab" type="number" value="20550" step="500" /></div>
+          <div class="field"><label for="rate">Interest Rate (%)</label><input id="rate" type="number" value="6.75" step="0.05" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="term">Loan Term (Years)</label><input id="term" type="number" value="30" step="5" /></div>
+          <div class="field"><label for="vacancy">Vacancy Rate (%)</label><input id="vacancy" type="number" value="5" step="0.5" /></div>
+        </div>
+
+        <div class="sec-lbl">2. Monthly Rental Income</div>
+        <div class="field-row">
+          <div class="field"><label for="rent">Gross Monthly Rent ($)</label><input id="rent" type="number" value="2950" step="50" /></div>
+          <div class="field"><label for="otherInc">Other Monthly Inc. ($)</label><input id="otherInc" type="number" value="100" step="25" /></div>
+        </div>
+
+        <div class="sec-lbl">3. Operating Expenses</div>
+        <div class="field-row">
+          <div class="field"><label for="taxesYr">Property Taxes / Yr ($)</label><input id="taxesYr" type="number" value="3420" step="100" /></div>
+          <div class="field"><label for="insYr">Insurance / Yr ($)</label><input id="insYr" type="number" value="1560" step="50" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="maintPct">Maintenance (% Rent)</label><input id="maintPct" type="number" value="6" step="1" /></div>
+          <div class="field"><label for="capexPct">CapEx Reserve (% Rent)</label><input id="capexPct" type="number" value="6" step="1" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="mgmtPct">Property Mgmt (% EGI)</label><input id="mgmtPct" type="number" value="8" step="1" /></div>
+          <div class="field"><label for="otherMo">HOA / Util / Misc ($/mo)</label><input id="otherMo" type="number" value="110" step="10" /></div>
+        </div>
+      </section>
+
+      <section aria-label="Underwriting Results">
+        <div id="verdictBar" class="verdict-bar verdict-mod">
+          <span id="verdictText">VERDICT: MODERATE / NEGOTIATE</span>
+          <span id="verdictSub" class="verdict-sub">Calculating...</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Monthly Cash Flow</div><div class="val" id="kpiCF">$0</div><div class="hint" id="kpiCFYr">$0 / year</div></div>
+          <div class="kpi"><div class="lbl">Cash-on-Cash (Yr 1)</div><div class="val" id="kpiCoC">0%</div><div class="hint">Target: 7%–12%+</div></div>
+          <div class="kpi"><div class="lbl">Cap Rate (Yr 1)</div><div class="val" id="kpiCap">0%</div><div class="hint">Annual NOI &divide; Price</div></div>
+          <div class="kpi"><div class="lbl">DSCR Ratio</div><div class="val" id="kpiDSCR">0x</div><div class="hint">Lenders target &ge; 1.20x</div></div>
+          <div class="kpi"><div class="lbl">Total Cash Needed</div><div class="val" id="kpiCash">$0</div><div class="hint">Down + Closing + Rehab</div></div>
+          <div class="kpi"><div class="lbl">1% Rule Ratio</div><div class="val" id="kpiOnePct">0%</div><div class="hint">Rent &divide; Purchase Price</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="breakdown-grid">
+            <div>
+              <h2>Monthly Income &amp; Cash Flow</h2>
+              <table class="mini-table">
+                <tr><td>Gross Scheduled Income</td><td id="bGross">$0</td></tr>
+                <tr><td>Less: Vacancy Allowance</td><td id="bVac">$0</td></tr>
+                <tr><td>Effective Gross Income (EGI)</td><td id="bEGI">$0</td></tr>
+                <tr><td>Less: Operating Expenses</td><td id="bOpEx">$0</td></tr>
+                <tr><td>Monthly NOI</td><td id="bNOI">$0</td></tr>
+                <tr><td>Less: Mortgage P&amp;I</td><td id="bPmt">$0</td></tr>
+                <tr class="total"><td>Net Monthly Cash Flow</td><td id="bCF">$0</td></tr>
+              </table>
+            </div>
+            <div>
+              <h2>Financing &amp; Safety Ratios</h2>
+              <table class="mini-table">
+                <tr><td>Mortgage Loan Amount</td><td id="bLoan">$0</td></tr>
+                <tr><td>Down Payment</td><td id="bDown">$0</td></tr>
+                <tr><td>Total Upfront Cash</td><td id="bUpfront">$0</td></tr>
+                <tr><td>Gross Rent Multiplier (GRM)</td><td id="bGRM">0x</td></tr>
+                <tr><td>Break-Even Occupancy</td><td id="bBE">0%</td></tr>
+              </table>
+              <div class="stress-box" style="margin-top:12px;margin-bottom:0;">
+                <div class="stress-card"><strong>+0.50% Rate Shock</strong><span id="stressRate">—</span></div>
+                <div class="stress-card"><strong>-5% Rent Drop</strong><span id="stressRent">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-box" style="margin-bottom:0;">
+            <div class="chart-hdr">
+              <span>10-Year Estimated Net Equity + Cumulative Cash Flow</span>
+              <span id="yr10Wealth" style="color:#0d9488;">—</span>
+            </div>
+            <div class="bars" id="wealthBars"></div>
+          </div>
+        </div>
+
+        <div class="cta-banner" id="pro-template">
+          <div>
+            <h3>Want to Save Deals, Model BRRRR &amp; Compare 5 Properties in Excel?</h3>
+            <p>Download <strong>Rental Property Deal Analyzer Pro ($19)</strong> — 8 linked Excel &amp; Google Sheets tabs (3,450+ live formulas: 10-Year Pro Forma, 360-Month Amortization, Rehab Estimator, BRRRR Refinance, 2-Way Sensitivity Matrices &amp; 5-Deal Ranker) + 12-Page Investor Playbook PDF.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">Get Pro Excel Bundle ($19)</a>
+            <a class="btn btn-outline" href="https://rodriguespark283.gumroad.com/l/rental-deal-quick-screener-free" target="_blank" rel="noopener">Free Lite Screener ($0+)</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2>What's Inside the Downloadable Excel &amp; Google Sheets Pro System</h2>
+      <div class="feat-grid">
+        <div class="feat"><h3>10-Year Pro Forma &amp; 360-Month Amortization</h3><p>Compound rent growth, expense inflation, property appreciation, and optional extra monthly principal paydown automatically.</p></div>
+        <div class="feat"><h3>BRRRR Refinance &amp; Rehab Estimator</h3><p>Check the 75% ARV rule, calculate cash pulled out at refinance, post-refi DSCR, Infinite Return detection, and itemized Low/Base/High rehab bids.</p></div>
+        <div class="feat"><h3>2-Way Stress Tests &amp; 5-Deal Compare</h3><p>Stress-test Cash Flow across Interest Rates vs. Rent, Cash-on-Cash across Price vs. Vacancy, and auto-rank up to 5 competing properties side-by-side.</p></div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details open><summary>What is a good Cap Rate for a rental property?</summary><p>In most residential buy-and-hold markets, investors target a Cap Rate between 6.0% and 8.5%+. Ideally, your Cap Rate should sit above your mortgage interest rate so financing produces positive leverage.</p></details>
+      <details><summary>What DSCR do rental property lenders require?</summary><p>Most DSCR (Debt Service Coverage Ratio) lenders require a minimum ratio of 1.00x to 1.25x, with the most competitive rates offered at 1.20x or higher. A higher DSCR also protects you against unexpected repairs or vacancies.</p></details>
+      <details><summary>How do you calculate Cash-on-Cash Return?</summary><p>Cash-on-Cash Return = Annual Pre-Tax Cash Flow &divide; Total Cash Invested (Down Payment + Closing Costs + Initial Rehab). It measures the true annual cash yield on the money you put out of pocket.</p></details>
+      <details><summary>What is the 1% Rule in real estate investing?</summary><p>The 1% Rule is a fast screening benchmark suggesting Gross Monthly Rent should be near or above 1.0% of the Purchase Price (e.g., $2,850/month rent on a $285,000 purchase). Always run full operating expenses before making an offer.</p></details>
+      <details><summary>What operating expenses should be included in rental cash flow?</summary><p>Never rely on a listing's simplified estimate. Always include reassessed property taxes, landlord DP-3 insurance, 5%–8% vacancy, 5%–8% maintenance, 5%–8% CapEx reserves, 8%–10% property management, HOA fees, and landlord-paid utilities.</p></details>
+      <details><summary>Does the downloadable Excel template work in Google Sheets?</summary><p>Yes! Both the Free Lite Screener ($0+) and the 8-tab Pro Edition ($19) use 100% standard universal formulas with zero macros—working seamlessly in Microsoft Excel, Google Sheets, Apple Numbers, and LibreOffice.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <div><strong>RentalDealAnalyzer</strong> · Free Rental Property Cash Flow, Cap Rate &amp; DSCR Calculator · <a href="https://rodriguespark283.gumroad.com/" target="_blank" rel="noopener">Visit Gumroad Store</a></div>
+      <div>Educational &amp; financial modeling tool only. Not personalized financial, legal, or tax advice.</div>
+    </div>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
