@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free 1% Rule Rental Property Calculator (2026) | Deal Analyzer</title>
+  <meta name="description" content="Free 1% Rule rental property calculator. Instantly check Rent-to-Price Ratio, Pass/Borderline/Fail verdict, 0.8% and 2% Rule benchmarks, Minimum Rent Needed, and Maximum Purchase Price." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rental-cashflow-analyzer.vercel.app/1-percent-rule-calculator/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free 1% Rule Rental Property Calculator (2026)" />
+  <meta property="og:description" content="Screen any rental property in 5 seconds with the 1% Rule, 0.8% Rule, and 2% Rule plus exact Max Offer Price and Minimum Rent Needed." />
+  <meta property="og:image" content="/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Free 1% Rule Rental Property Calculator (2026)",
+      "url": "https://rental-cashflow-analyzer.vercel.app/1-percent-rule-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free client-side 1% Rule real estate calculator computing Rent-to-Price Ratio, Pass/Borderline/Fail verdict, 0.8% and 2% Rule checks, Minimum Monthly Rent Needed, and Maximum Purchase Price."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the 1% Rule in real estate investing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 1% Rule is a rapid screening heuristic stating that a rental property's gross monthly rent should be at least 1.0% of its total acquisition cost (purchase price, plus upfront rehab if needed). For example, a $250,000 all-in property needs at least $2,500/month in rent to pass."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should rehab costs be included in the 1% Rule calculation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes—including upfront rehab costs gives a more realistic All-In Price basis. A $200,000 house that needs $40,000 in repairs really costs $240,000, so it needs $2,400/month in rent rather than $2,000/month to meet the 1% Rule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does passing the 1% Rule guarantee positive cash flow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The 1% Rule ignores property taxes, landlord insurance, HOA dues, maintenance/CapEx, vacancy, and your mortgage interest rate. A high-tax market or high interest rate can still produce negative cash flow at 1.0%, which is why you should always run a full Cash Flow & DSCR analysis next."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the 0.8% Rule and 2% Rule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In higher-priced or appreciating markets, many investors relax the initial screen to 0.8% (0.8% Rule) and underwrite carefully. Conversely, the 2% Rule (monthly rent >= 2.0% of price) is an aggressive cash-flow filter typically found only in lower-priced or heavy value-add markets."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate the maximum purchase price for the 1% Rule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply expected monthly rent by 100 to get the maximum All-In Price, then subtract any estimated rehab costs. For example, $2,600/month rent × 100 = $260,000 max all-in price; minus $15,000 rehab = $245,000 max purchase price."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14b8a6"/><path d="M14 44h8V30h-8v14zm14 0h8V22h-8v22zm14 0h8V14h-8v30z" fill="#042f2e"/></svg>
+        RentalDeal<span>Analyzer</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#calculator" class="hide-sm">Calculator</a>
+        <a href="#pro-template" class="hide-sm">Excel Pro Template</a>
+        <a href="#faq" class="hide-sm">FAQ</a>
+        <a class="btn btn-primary" href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">Get Excel Template &rarr;</a>
+      </nav>
+    </div>
+  </header>
+  <nav class="tool-nav" aria-label="Free calculators">
+    <div class="wrap tool-nav-inner">
+      <a href="/">Cash Flow</a>
+      <a href="/brrrr-calculator/">BRRRR</a>
+      <a href="/dscr-calculator/">DSCR</a>
+      <a href="/cap-rate-calculator/">Cap Rate</a>
+      <a href="/cash-on-cash-calculator/">Cash-on-Cash</a>
+      <a href="/1-percent-rule-calculator/" class="active" aria-current="page">1% Rule</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-badge">100% Free · No Sign-Up · 5-Second Deal Screening</span>
+      <h1>Free 1% Rule Rental Property Calculator (2026)</h1>
+      <p>Instantly screen any rental listing against the 1% Rule (plus 0.8% and 2% benchmarks), see the exact minimum monthly rent needed, and calculate your maximum purchase price with or without rehab costs.</p>
+      <div class="presets">
+        <span>Load Sample Deal:</span>
+        <button type="button" class="preset-btn active" data-preset="pass">Midwest Duplex ($240k — Pass)</button>
+        <button type="button" class="preset-btn" data-preset="borderline">Sunbelt SFR ($325k — Borderline)</button>
+        <button type="button" class="preset-btn" data-preset="fail">Coastal Metro ($540k — Fail)</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="calculator">
+    <div class="grid">
+      <section class="card" aria-label="1% Rule Inputs">
+        <h2>Quick Deal Screening Inputs</h2>
+
+        <div class="sec-lbl">1. Acquisition Cost</div>
+        <div class="field-row">
+          <div class="field"><label for="price">Purchase Price ($)</label><input id="price" type="number" value="240000" step="1000" min="0" /></div>
+          <div class="field"><label for="rehab">Rehab / Repairs ($)</label><input id="rehab" type="number" value="15000" step="500" min="0" /></div>
+        </div>
+        <label class="toggle-row" for="includeRehab">
+          <input id="includeRehab" type="checkbox" checked />
+          <span>Include Rehab Costs in All-In Price basis</span>
+        </label>
+
+        <div class="sec-lbl">2. Expected Rental Income</div>
+        <div class="field-row">
+          <div class="field" style="grid-column: span 2;"><label for="rent">Expected Monthly Gross Rent ($)</label><input id="rent" type="number" value="2600" step="50" min="0" /></div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="1% Rule Results">
+        <div id="verdictBar" class="verdict-bar verdict-strong">
+          <span id="verdictTitle">PASSES 1% RULE (1.02%)</span>
+          <span id="verdictSub" class="verdict-sub">Worth moving to full Cash Flow &amp; DSCR underwriting</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Rent-to-Price Ratio</div><div class="val" id="kpiRatio">0.00%</div><div class="hint" id="kpiBasis">Basis: $0</div></div>
+          <div class="kpi"><div class="lbl">Min Rent for 1% Rule</div><div class="val" id="kpiMinRent">$0/mo</div><div class="hint" id="kpiRentGap">$0/mo vs. target</div></div>
+          <div class="kpi"><div class="lbl">Max Purchase Price (1%)</div><div class="val" id="kpiMaxPrice">$0</div><div class="hint" id="kpiMaxAllIn">All-in cap: $0</div></div>
+        </div>
+
+        <div class="tiers">
+          <div class="tier" id="tier08"><strong>0.8% Rule (Appreciation Mkts)</strong><span id="tier08Txt">—</span></div>
+          <div class="tier" id="tier10"><strong>1.0% Rule (Classic Screen)</strong><span id="tier10Txt">—</span></div>
+          <div class="tier" id="tier20"><strong>2.0% Rule (High Cash Flow)</strong><span id="tier20Txt">—</span></div>
+        </div>
+
+        <div class="reality-box">
+          <strong>Quick Reality Check: The 1% Rule Is Only Step 1</strong>
+          The 1% Rule ignores property taxes, landlord insurance, HOA dues, interest rates, and CapEx reserves. A property passing 1% in a high-tax state can still lose money every month. Run your full numbers in our <a href="/">Free Cash Flow, Cap Rate &amp; DSCR Calculator</a> or download the <a href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">8-Tab Excel &amp; Google Sheets Deal Analyzer Pro ($19)</a>.
+        </div>
+
+        <div>
+          <h2 style="font-size:14px;margin-bottom:8px;">Screening Breakdown</h2>
+          <table class="mini-table">
+            <tr><td>Purchase Price</td><td id="tPrice">$0</td></tr>
+            <tr><td>Rehab Included in Basis</td><td id="tRehab">$0</td></tr>
+            <tr><td>All-In Price Basis</td><td id="tBasis">$0</td></tr>
+            <tr><td>Expected Monthly Rent</td><td id="tRent">$0</td></tr>
+            <tr><td>Max All-In Price @ 1.0%</td><td id="tMaxAllIn">$0</td></tr>
+            <tr class="total"><td>Max Purchase Price @ 1.0% (Net of Rehab)</td><td id="tMaxPrice">$0</td></tr>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta-banner" id="pro-template">
+      <div>
+        <h3>Want the Full 8-Tab Excel &amp; Google Sheets Deal Analyzer?</h3>
+        <p>Model 10-Year Pro Forma cash flow, 360-month amortization, BRRRR refinance math, DSCR stress tests, and 5-property side-by-side comparisons with 3,450+ live formulas—zero subscriptions.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">Get Pro Analyzer ($19) &rarr;</a>
+        <a class="btn btn-outline" href="https://rodriguespark283.gumroad.com/l/rental-deal-quick-screener-free" target="_blank" rel="noopener">Free Quick Screener ($0+)</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What's Inside the Rental Property Deal Analyzer Pro</h2>
+      <div class="feat-grid">
+        <div class="feat"><h3>10-Year Pro Forma &amp; Wealth</h3><p>Annual rent growth, expense inflation, principal paydown, appreciation, IRR, and equity multiple automatically projected across 10 years.</p></div>
+        <div class="feat"><h3>Rate &amp; Vacancy Stress Tests</h3><p>Two-way sensitivity matrices showing exact cash flow and DSCR if interest rates rise +1.5% or vacancy jumps to 12%.</p></div>
+        <div class="feat"><h3>5-Deal Side-by-Side Matrix</h3><p>Compare up to 5 rental properties on Cap Rate, Cash-on-Cash, DSCR, 1% Rule, and 10-year total return in one clean dashboard.</p></div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <h2>1% Rule Frequently Asked Questions</h2>
+      <details><summary>What is the 1% Rule in real estate investing?</summary><p>The 1% Rule is a rapid screening heuristic stating that a rental property's gross monthly rent should be at least 1.0% of its total acquisition cost (purchase price, plus upfront rehab if needed). For example, a $250,000 all-in property needs at least $2,500/month in rent to pass.</p></details>
+      <details><summary>Should rehab costs be included in the 1% Rule calculation?</summary><p>Yes—including upfront rehab costs gives a more realistic All-In Price basis. A $200,000 house that needs $40,000 in repairs really costs $240,000, so it needs $2,400/month in rent rather than $2,000/month to meet the 1% Rule.</p></details>
+      <details><summary>Does passing the 1% Rule guarantee positive cash flow?</summary><p>No. The 1% Rule ignores property taxes, landlord insurance, HOA dues, maintenance/CapEx, vacancy, and your mortgage interest rate. A high-tax market or high interest rate can still produce negative cash flow at 1.0%, which is why you should always run a full Cash Flow & DSCR analysis next.</p></details>
+      <details><summary>What are the 0.8% Rule and 2% Rule?</summary><p>In higher-priced or appreciating markets, many investors relax the initial screen to 0.8% (0.8% Rule) and underwrite carefully. Conversely, the 2% Rule (monthly rent >= 2.0% of price) is an aggressive cash-flow filter typically found only in lower-priced or heavy value-add markets.</p></details>
+      <details><summary>How do I calculate the maximum purchase price for the 1% Rule?</summary><p>Multiply expected monthly rent by 100 to get the maximum All-In Price, then subtract any estimated rehab costs. For example, $2,600/month rent × 100 = $260,000 max all-in price; minus $15,000 rehab = $245,000 max purchase price.</p></details>
+    </section>
+    <p class="note-edu">Educational and financial modeling tool only. The 1% Rule is a simplified screening heuristic and does not account for taxes, insurance, HOA fees, financing terms, or capital expenditures. Not personalized financial, legal, or tax advice.</p>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <div><strong>RentalDealAnalyzer</strong> · Free 1% Rule Calculator · <a href="/">Cash Flow</a> · <a href="/brrrr-calculator/">BRRRR</a> · <a href="/dscr-calculator/">DSCR</a> · <a href="/cap-rate-calculator/">Cap Rate</a> · <a href="/cash-on-cash-calculator/">Cash-on-Cash</a> · <a href="/1-percent-rule-calculator/">1% Rule</a> · <a href="https://rodriguespark283.gumroad.com/" target="_blank" rel="noopener">Visit Gumroad Store</a></div>
+      <div>Educational &amp; financial modeling tool only. Not personalized financial, legal, or tax advice.</div>
+    </div>
+  </footer>
+  <script src="./one-percent.js"></script>
+</body>
+</html>

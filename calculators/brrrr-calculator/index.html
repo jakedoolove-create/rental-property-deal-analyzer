@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free BRRRR Calculator (Buy, Rehab, Rent, Refinance, Repeat) — 2026</title>
+  <meta name="description" content="Free BRRRR calculator. Instantly compute Total All-In Cost, refinance loan amount, cash left in deal or cash pulled out, post-refi cash flow, DSCR, cash-on-cash return, Infinite Return, and the 75% rule." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rental-cashflow-analyzer.vercel.app/brrrr-calculator/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rental-cashflow-analyzer.vercel.app/brrrr-calculator/" />
+  <meta property="og:title" content="Free BRRRR Calculator (Buy, Rehab, Rent, Refinance, Repeat) — 2026" />
+  <meta property="og:description" content="Model any BRRRR deal in seconds: all-in cost, cash-out refinance, cash left in deal, post-refi cash flow, DSCR, Infinite Return, and the 75% rule." />
+  <meta property="og:image" content="https://rental-cashflow-analyzer.vercel.app/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://rental-cashflow-analyzer.vercel.app/og-cover.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Free BRRRR Calculator (Buy, Rehab, Rent, Refinance, Repeat) — 2026",
+      "url": "https://rental-cashflow-analyzer.vercel.app/brrrr-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free client-side BRRRR calculator: Total All-In Cost, refinance loan amount, cash left in deal or cash pulled out, post-refi mortgage, cash flow, DSCR, cash-on-cash return with Infinite Return detection, and the 75% rule."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a BRRRR calculator and what does it calculate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A BRRRR calculator models the Buy, Rehab, Rent, Refinance, Repeat strategy. It adds your purchase price, rehab budget, and closing and holding costs into a Total All-In Cost, estimates the new loan at refinance (After-Repair Value × refinance LTV), and shows how much cash is left in the deal or pulled out, plus the post-refinance mortgage payment, cash flow, DSCR, and cash-on-cash return."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you calculate cash left in a BRRRR deal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cash Left in Deal = Total All-In Cost − Refinance Loan Amount, where Total All-In Cost = Purchase Price + Rehab Budget + Closing & Holding Costs and Refinance Loan Amount = ARV × Refinance LTV. If the result is negative, the refinance pulled cash out beyond what you invested."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Infinite Return mean in BRRRR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Infinite Return means the cash-out refinance returned all of your invested capital (cash left in the deal is zero or less) while the property still produces positive monthly cash flow. Your cash-on-cash return is technically infinite because you have money coming in with none of your own cash remaining in the deal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the 75% rule in BRRRR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 75% rule says the purchase price plus rehab costs should not exceed 75% of the After-Repair Value. It is a quick screen to leave room for closing costs, holding costs, and the equity a lender wants to see at a 75% LTV cash-out refinance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What LTV do BRRRR investors usually get on a cash-out refinance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many conventional and DSCR cash-out refinance programs for investment properties cap the loan at about 70% to 75% of the appraised value, and some lenders require a seasoning period after purchase. This calculator defaults to 75% LTV, and you can change it to match your lender's quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What DSCR is good after a BRRRR refinance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After the refinance, many DSCR lenders look for a DSCR of at least 1.00x to 1.25x, with better pricing often at 1.20x or higher. This calculator divides post-refinance Net Operating Income by the new monthly principal and interest payment."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14b8a6"/><path d="M14 44h8V30h-8v14zm14 0h8V22h-8v22zm14 0h8V14h-8v30z" fill="#042f2e"/></svg>
+        RentalDeal<span>Analyzer</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#calculator" class="hide-sm">Calculator</a>
+        <a href="#pro-template" class="hide-sm">Excel Pro Template</a>
+        <a href="#faq" class="hide-sm">FAQ</a>
+        <a class="btn btn-primary" href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">Get Excel Template &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="tool-nav" aria-label="Free calculators">
+    <div class="wrap tool-nav-inner">
+      <a href="/">Cash Flow</a>
+      <a href="/brrrr-calculator/" class="active" aria-current="page">BRRRR</a>
+      <a href="/dscr-calculator/">DSCR</a>
+      <a href="/cap-rate-calculator/">Cap Rate</a>
+      <a href="/cash-on-cash-calculator/">Cash-on-Cash</a>
+      <a href="/1-percent-rule-calculator/">1% Rule</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-badge">100% Free · No Sign-Up · Instant Client-Side BRRRR Math</span>
+      <h1>Free BRRRR Calculator (Buy, Rehab, Rent, Refinance, Repeat) — 2026</h1>
+      <p>See whether a BRRRR deal lets you pull your cash back out. Calculate Total All-In Cost, the refinance loan at your LTV, cash left in the deal or cash pulled out, post-refinance mortgage, cash flow, DSCR, cash-on-cash return, Infinite Return, and the 75% rule — right in your browser.</p>
+      <div class="presets">
+        <span>Load Sample Deal:</span>
+        <button type="button" class="preset-btn active" data-preset="duplex">Classic BRRRR Duplex</button>
+        <button type="button" class="preset-btn" data-preset="sfr">Tight-Margin Single Family</button>
+        <button type="button" class="preset-btn" data-preset="equity">High-Equity Rehab</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="calculator">
+    <div class="grid">
+      <section class="card" aria-label="BRRRR Inputs">
+        <h2>BRRRR Deal Inputs</h2>
+
+        <div class="sec-lbl">1. Buy &amp; Rehab</div>
+        <div class="field-row">
+          <div class="field"><label for="purchase">Purchase Price ($)</label><input id="purchase" type="number" value="180000" min="0" step="1000" inputmode="decimal" /></div>
+          <div class="field"><label for="rehab">Rehab Budget ($)</label><input id="rehab" type="number" value="45000" min="0" step="500" inputmode="decimal" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="closing">Closing &amp; Holding Costs ($)</label><input id="closing" type="number" value="12000" min="0" step="250" inputmode="decimal" /></div>
+          <div class="field"><label for="arv">After-Repair Value, ARV ($)</label><input id="arv" type="number" value="320000" min="0" step="1000" inputmode="decimal" /></div>
+        </div>
+
+        <div class="sec-lbl">2. Cash-Out Refinance</div>
+        <div class="field-row">
+          <div class="field"><label for="ltv">Refinance LTV (%)</label><input id="ltv" type="number" value="75" min="0" max="100" step="1" inputmode="decimal" /></div>
+          <div class="field"><label for="rate">Refi Interest Rate (%)</label><input id="rate" type="number" value="7.25" min="0" step="0.05" inputmode="decimal" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="term">Loan Term (Years)</label><input id="term" type="number" value="30" min="0" step="5" inputmode="decimal" /></div>
+          <div class="field"><label for="vacancy">Vacancy (%)</label><input id="vacancy" type="number" value="5" min="0" max="100" step="0.5" inputmode="decimal" /></div>
+        </div>
+
+        <div class="sec-lbl">3. Rent &amp; Monthly Operating Expenses</div>
+        <div class="field-row">
+          <div class="field"><label for="rent">Monthly Rent ($)</label><input id="rent" type="number" value="2800" min="0" step="25" inputmode="decimal" /></div>
+          <div class="field"><label for="taxes">Property Taxes ($/mo)</label><input id="taxes" type="number" value="300" min="0" step="10" inputmode="decimal" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="ins">Insurance ($/mo)</label><input id="ins" type="number" value="120" min="0" step="5" inputmode="decimal" /></div>
+          <div class="field"><label for="maint">Maint. / CapEx ($/mo)</label><input id="maint" type="number" value="250" min="0" step="10" inputmode="decimal" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="mgmt">Property Management ($/mo)</label><input id="mgmt" type="number" value="224" min="0" step="5" inputmode="decimal" /></div>
+        </div>
+      </section>
+
+      <section aria-label="BRRRR Results">
+        <div id="verdictBar" class="verdict-bar verdict-mod">
+          <span id="verdictText">BRRRR RESULT</span>
+          <span id="verdictSub" class="verdict-sub">Calculating...</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Total All-In Cost</div><div class="val" id="kpiAllIn">$0</div><div class="hint">Purchase + Rehab + Closing &amp; Holding</div></div>
+          <div class="kpi"><div class="lbl">Refinance Loan Amount</div><div class="val" id="kpiRefi">$0</div><div class="hint">ARV &times; Refinance LTV</div></div>
+          <div class="kpi"><div class="lbl" id="kpiCashLbl">Cash Left in Deal</div><div class="val" id="kpiCash">$0</div><div class="hint" id="kpiCashHint">All-In Cost − Refinance Loan</div></div>
+          <div class="kpi"><div class="lbl">Post-Refi Mortgage (P&amp;I)</div><div class="val" id="kpiPI">$0</div><div class="hint">New loan, rate &amp; term</div></div>
+          <div class="kpi"><div class="lbl">Post-Refi Cash Flow</div><div class="val" id="kpiCF">$0</div><div class="hint" id="kpiCFYr">$0 / year</div></div>
+          <div class="kpi"><div class="lbl">Post-Refi DSCR</div><div class="val" id="kpiDSCR">0x</div><div class="hint">NOI &divide; P&amp;I · lenders target &ge; 1.20x</div></div>
+          <div class="kpi"><div class="lbl">Post-Refi Cash-on-Cash</div><div class="val" id="kpiCoC">0%</div><div class="hint">Annual cash flow &divide; cash left</div></div>
+          <div class="kpi"><div class="lbl">75% Rule Check</div><div class="val" id="kpiRule">—</div><div class="hint">Purchase + Rehab &le; 75% of ARV</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="breakdown-grid">
+            <div>
+              <h2>Capital &amp; Refinance</h2>
+              <table class="mini-table">
+                <tr><td>Purchase Price</td><td id="bPurchase">$0</td></tr>
+                <tr><td>Rehab Budget</td><td id="bRehab">$0</td></tr>
+                <tr><td>Closing &amp; Holding Costs</td><td id="bClosing">$0</td></tr>
+                <tr class="total"><td>Total All-In Cost</td><td id="bAllIn">$0</td></tr>
+                <tr><td>Refinance Loan Amount</td><td id="bRefi">$0</td></tr>
+                <tr><td>Cash Position After Refi</td><td id="bCashLeft">$0</td></tr>
+                <tr><td>Equity After Refi (ARV − Loan)</td><td id="bEquity">$0</td></tr>
+                <tr><td>Capital Recovered at Refi</td><td id="bRecovered">0%</td></tr>
+              </table>
+            </div>
+            <div>
+              <h2>Post-Refi Monthly Cash Flow</h2>
+              <table class="mini-table">
+                <tr><td>Gross Monthly Rent</td><td id="cRent">$0</td></tr>
+                <tr><td>Less: Vacancy Allowance</td><td id="cVac">$0</td></tr>
+                <tr><td>Effective Gross Income</td><td id="cEGI">$0</td></tr>
+                <tr><td>Less: Operating Expenses</td><td id="cOpEx">$0</td></tr>
+                <tr><td>Monthly NOI</td><td id="cNOI">$0</td></tr>
+                <tr><td>Less: New Mortgage P&amp;I</td><td id="cPI">$0</td></tr>
+                <tr class="total"><td>Post-Refi Monthly Cash Flow</td><td id="cCF">$0</td></tr>
+              </table>
+            </div>
+          </div>
+          <div id="ruleBox" class="check-box check-pass">
+            <strong id="ruleTitle">75% Rule</strong>
+            <span id="ruleText"></span>
+          </div>
+        </div>
+
+        <div class="cta-banner" id="pro-template">
+          <div>
+            <h3>Model BRRRR, Save Deals &amp; Compare 5 Properties in Excel</h3>
+            <p>Download <strong>Rental Property Deal Analyzer Pro ($19)</strong> — 8 linked Excel &amp; Google Sheets tabs (3,450+ live formulas: 10-Year Pro Forma, 360-Month Amortization, Rehab Estimator, BRRRR Refinance, 2-Way Sensitivity Matrices &amp; 5-Deal Ranker) + 12-Page Investor Playbook PDF.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://rodriguespark283.gumroad.com/l/rental-property-deal-analyzer-pro" target="_blank" rel="noopener">Get Pro Excel Bundle ($19)</a>
+            <a class="btn btn-outline" href="https://rodriguespark283.gumroad.com/l/rental-deal-quick-screener-free" target="_blank" rel="noopener">Free Lite Screener ($0+)</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section">
+      <h2>How This BRRRR Calculator Works</h2>
+      <div class="feat-grid">
+        <div class="feat"><h3>1. All-In Cost &amp; 75% Rule</h3><p>Purchase price, rehab budget, and closing and holding costs are added into your Total All-In Cost, and purchase plus rehab is checked against 75% of the ARV.</p></div>
+        <div class="feat"><h3>2. Cash-Out Refinance</h3><p>The refinance loan equals ARV times your refinance LTV (75% by default). Subtracting it from the all-in cost shows cash left in the deal or cash pulled out.</p></div>
+        <div class="feat"><h3>3. Post-Refi Returns</h3><p>The new principal and interest payment is compared with rent after vacancy and operating expenses to produce post-refi cash flow, DSCR, and cash-on-cash return.</p></div>
+      </div>
+      <p class="note-edu">Related free tools: <a href="/">Rental Property Cash Flow &amp; Cap Rate Calculator</a> · <a href="/dscr-calculator/">DSCR Loan Calculator</a>.</p>
+    </section>
+
+    <section class="section faq" id="faq">
+      <h2>BRRRR Calculator FAQ</h2>
+      <details open><summary>What is a BRRRR calculator and what does it calculate?</summary><p>A BRRRR calculator models the Buy, Rehab, Rent, Refinance, Repeat strategy. It adds your purchase price, rehab budget, and closing and holding costs into a Total All-In Cost, estimates the new loan at refinance (After-Repair Value × refinance LTV), and shows how much cash is left in the deal or pulled out, plus the post-refinance mortgage payment, cash flow, DSCR, and cash-on-cash return.</p></details>
+      <details><summary>How do you calculate cash left in a BRRRR deal?</summary><p>Cash Left in Deal = Total All-In Cost − Refinance Loan Amount, where Total All-In Cost = Purchase Price + Rehab Budget + Closing &amp; Holding Costs and Refinance Loan Amount = ARV × Refinance LTV. If the result is negative, the refinance pulled cash out beyond what you invested.</p></details>
+      <details><summary>What does Infinite Return mean in BRRRR?</summary><p>Infinite Return means the cash-out refinance returned all of your invested capital (cash left in the deal is zero or less) while the property still produces positive monthly cash flow. Your cash-on-cash return is technically infinite because you have money coming in with none of your own cash remaining in the deal.</p></details>
+      <details><summary>What is the 75% rule in BRRRR?</summary><p>The 75% rule says the purchase price plus rehab costs should not exceed 75% of the After-Repair Value. It is a quick screen to leave room for closing costs, holding costs, and the equity a lender wants to see at a 75% LTV cash-out refinance.</p></details>
+      <details><summary>What LTV do BRRRR investors usually get on a cash-out refinance?</summary><p>Many conventional and DSCR cash-out refinance programs for investment properties cap the loan at about 70% to 75% of the appraised value, and some lenders require a seasoning period after purchase. This calculator defaults to 75% LTV, and you can change it to match your lender's quote.</p></details>
+      <details><summary>What DSCR is good after a BRRRR refinance?</summary><p>After the refinance, many DSCR lenders look for a DSCR of at least 1.00x to 1.25x, with better pricing often at 1.20x or higher. This calculator divides post-refinance Net Operating Income by the new monthly principal and interest payment.</p></details>
+    </section>
+    <p class="note-edu">Educational and financial modeling tool only. Results are estimates based on the numbers you enter and are not personalized financial, lending, legal, or tax advice. Always confirm ARV, refinance terms, and expenses with your lender, appraiser, and contractors.</p>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <div><strong>RentalDealAnalyzer</strong> · Free BRRRR Calculator · <a href="/">Cash Flow &amp; Cap Rate</a> · <a href="/dscr-calculator/">DSCR Calculator</a> · <a href="https://rodriguespark283.gumroad.com/" target="_blank" rel="noopener">Visit Gumroad Store</a></div>
+      <div>Educational &amp; financial modeling tool only. Not personalized financial, legal, or tax advice.</div>
+    </div>
+  </footer>
+  <script src="/brrrr-calculator/brrrr.js" defer></script>
+</body>
+</html>
